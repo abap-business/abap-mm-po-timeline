@@ -10,6 +10,6 @@
   },
   "private": true,
   "scripts": {
-    "test": "node node/setup/prepare.mjs && abaplint abaplint.jsonc && abaplint cloud.jsonc && abaplint standard702.jsonc && abap_transpile node/setup/abap_transpile.json && node node/output/index.mjs"
+    "test": "node node/setup/prepare.mjs && abaplint abaplint.jsonc && abaplint cloud.jsonc && abaplint standard702.jsonc && abaplint reader.jsonc && abap_transpile node/setup/abap_transpile.json && node node/output/index.mjs"
   }
 }

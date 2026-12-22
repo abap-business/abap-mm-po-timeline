@@ -18,6 +18,7 @@ CLASS zcl_bus_mm_po_timeline DEFINITION PUBLIC FINAL CREATE PRIVATE.
              open_qty TYPE ty_quantity,
              excess TYPE ty_quantity,
              error TYPE string,
+             ordered TYPE ty_quantity,
            END OF ty_result.
     CLASS-METHODS evaluate IMPORTING ordered TYPE ty_quantity events TYPE ty_events
                           RETURNING VALUE(result) TYPE ty_result.
@@ -32,6 +33,7 @@ CLASS zcl_bus_mm_po_timeline IMPLEMENTATION.
       result-error = 'Ordered quantity must be positive.'.
       RETURN.
     ENDIF.
+    work-ordered = ordered.
     work-events = events.
     SORT work-events STABLE BY recorded.
     LOOP AT work-events INTO row.

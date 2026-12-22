@@ -1,0 +1,43 @@
+{
+  "master": "business-api",
+  "commit": "b1efb37957cd7e411be260d522bdb3ff49867588",
+  "object": "po",
+  "interface": "zif_bus_pot_reader",
+  "memory": "zcl_bus_pot_memory",
+  "tables": {
+    "eket": {
+      "method": "read_schedule_list",
+      "fields": [
+        "ebeln",
+        "ebelp",
+        "etenr",
+        "eindt",
+        "menge"
+      ],
+      "keys": [
+        "ebeln",
+        "ebelp"
+      ]
+    },
+    "ekbe": {
+      "method": "read_history_list",
+      "fields": [
+        "ebeln",
+        "ebelp",
+        "vgabe",
+        "gjahr",
+        "belnr",
+        "buzei",
+        "bwart",
+        "budat",
+        "menge",
+        "shkzg"
+      ],
+      "keys": [
+        "ebeln",
+        "ebelp",
+        "vgabe"
+      ]
+    }
+  }
+}

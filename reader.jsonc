@@ -1,0 +1,27 @@
+{
+  "global": {
+    "files": "/standard/**/*.*"
+  },
+  "dependencies": [
+    {
+      "folder": "/deps/sap",
+      "files": "/src/**/*.*",
+      "url": "https://github.com/abapedia/steampunk-2305-api-intersect-702"
+    },
+    {
+      "folder": "/node/downport",
+      "files": "/**/*.*",
+      "url": "https://github.com/abap-business/abap-mm-po-timeline"
+    }
+  ],
+  "syntax": {
+    "version": "v750",
+    "errorNamespace": "^(Z|TY_)"
+  },
+  "rules": {
+    "parser_error": true,
+    "check_syntax": true,
+    "unknown_types": true,
+    "uncaught_exception": true
+  }
+}
