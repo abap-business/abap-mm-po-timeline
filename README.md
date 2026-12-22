@@ -28,18 +28,18 @@ DATA(result) = zcl_bus_mm_po_timeline=>evaluate(
 The result shows 40 units open. Excess receipts are reported separately.
 A reversal exceeding receipts to date invalidates the history.
 
-## Optional Standard ABAP reader
+## Mapping SAP data
 
-The [adapter](optional/zcl_bus_mm_po_timeline_api.clas.abap) is outside the abapGit source folder.
-Install [business-api](https://github.com/abap-util/business-api) and its prerequisites,
-then import the optional class and XML in a separate package on Standard ABAP 7.50+.
-Pass an authorized reader to `zcl_bus_mm_po_timeline_api=>read`. A live implementation is
-[experimental](https://github.com/abap-util/business-api-impl). Enforce business
-authorizations in your system before reading. This code has only been checked
-statically against the interfaces. Test it with known records before use.
-The browser demo never connects to that reader.
+Pass one authorized schedule row and its goods movements to
+`zcl_bus_mm_po_timeline_api=>from_history`. Map the item keys and ordered
+quantity into `ty_schedules` and receipts into `ty_movements`. Supply positive
+quantities for 101/S and 102/H in one unit, with posting dates, stable order
+within a day and document references. Provide supplier confirmations separately.
+An order schedule date alone cannot establish what the supplier promised.
 
-Use internal PO and item keys. Provide documented supplier confirmations separately. EKET supplies the quantity only. EKBE supplies 101 and 102 movements by posting date. Split schedules and other receipt types are rejected. Verify document ordering on same-day movements.
+The library accepts caller-provided data. It does not read SAP tables or perform
+authorization checks. Verify the mapping on your SAP release before use.
+See the [mapping test](src/zcl_bus_mm_po_timeline_api.clas.testclasses.abap).
 
 ## Checks
 
